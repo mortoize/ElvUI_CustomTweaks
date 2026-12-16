@@ -51,7 +51,7 @@ local function StyleButton(self, button, noBackdrop, adjustChecked)
 	if button.SetPushedTexture then
 		local c = E.db.CustomTweaks.PushedColor.Color
 		local r, g, b, a = c.r, c.g, c.b, c.a
-		local pushedmod = button:CreateTexture("frame", nil, self)
+		local pushedmod = button.pushedmod or button:CreateTexture(nil,"ARTWORK")
 		pushedmod:SetTexture(r, g, b, a)
 		pushedmod:SetInside()
 		button.pushedmod = pushedmod

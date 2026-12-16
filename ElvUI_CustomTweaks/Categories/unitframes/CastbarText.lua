@@ -320,3 +320,11 @@ f:SetScript("OnEvent", function(self)
 		SetCastbarTextColor(unit)
 	end
 end)
+local function refreshCastbars()
+ for _,unit in pairs(units)do
+  PositionCastbarText(unit)
+  SetCastbarTextColor(unit)
+ end
+end
+hooksecurefunc(UF,"Configure_Castbar",refreshCastbars)
+hooksecurefunc(E,"UpdateMediaItems",refreshCastbars)

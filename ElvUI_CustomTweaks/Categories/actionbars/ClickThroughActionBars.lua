@@ -52,10 +52,7 @@ local function ConfigTable()
 		},
 	}
 
-	local numBars = 6
-	if IsAddOnLoaded("ElvUI_ExtraActionBars") then
-		numBars = 10
-	end
+	local numBars = 10
 
 	for i = 1, numBars do
 		E.Options.args.CustomTweaks.args.Actionbar.args.options.args.ClickThroughActionBars.args["bar"..i] = {
@@ -73,36 +70,47 @@ if not isEnabled then return; end
 
 local function PositionAndSizeBar(self, barName)
 	local clickThrough = E.db.CustomTweaks.ClickThroughActionBars[barName]
-	local bar = AB["handledBars"][barName]
+	local bar = AB.handledBars and AB.handledBars[barName]
+ if InCombatLockdown()then CT.clickThroughPending=true;return end
+ if not bar then return end
 	local button
 
 	bar:EnableMouse(not clickThrough)
 	for i=1, NUM_ACTIONBAR_BUTTONS do
 		button = bar.buttons[i];
-		button:EnableMouse(not clickThrough)
+		if button then button:EnableMouse(not clickThrough)end
 	end
 end
 
 local function PositionAndSizeBarShapeShift(self)
-	ElvUI_StanceBar:EnableMouse(not E.db.CustomTweaks.ClickThroughActionBars.stanceBar)
+	if InCombatLockdown()or not ElvUI_StanceBar then CT.clickThroughPending=true;return end
+ ElvUI_StanceBar:EnableMouse(not E.db.CustomTweaks.ClickThroughActionBars.stanceBar)
 	
 	local button
 	for i=1, NUM_SHAPESHIFT_SLOTS do
 		button = _G["ElvUI_StanceBarButton"..i];
-		button:EnableMouse(not E.db.CustomTweaks.ClickThroughActionBars.stanceBar)
+		if button then button:EnableMouse(not E.db.CustomTweaks.ClickThroughActionBars.stanceBar)end
 	end
 end
 
 local function PositionAndSizeBarPet(self)
-	ElvUI_BarPet:EnableMouse(not E.db.CustomTweaks.ClickThroughActionBars.barPet)
+	if InCombatLockdown()or not ElvUI_BarPet then CT.clickThroughPending=true;return end
+ ElvUI_BarPet:EnableMouse(not E.db.CustomTweaks.ClickThroughActionBars.barPet)
 	
 	local button
 	for i=1, NUM_PET_ACTION_SLOTS do
 		button = _G["PetActionButton"..i];
-		button:EnableMouse(not E.db.CustomTweaks.ClickThroughActionBars.barPet)
+		if button then button:EnableMouse(not E.db.CustomTweaks.ClickThroughActionBars.barPet)end
 	end
 end
 
 hooksecurefunc(AB, "PositionAndSizeBar", PositionAndSizeBar)
 hooksecurefunc(AB, "PositionAndSizeBarShapeShift", PositionAndSizeBarShapeShift)
 hooksecurefunc(AB, "PositionAndSizeBarPet", PositionAndSizeBarPet)
+local pending=CreateFrame('Frame');pending:RegisterEvent('PLAYER_REGEN_ENABLED')
+pending:SetScript('OnEvent',function()
+ if CT.clickThroughPending then CT.clickThroughPending=nil
+  for bar in pairs(AB.handledBars or{})do PositionAndSizeBar(AB,bar)end
+  PositionAndSizeBarShapeShift(AB);PositionAndSizeBarPet(AB)
+ end
+end)

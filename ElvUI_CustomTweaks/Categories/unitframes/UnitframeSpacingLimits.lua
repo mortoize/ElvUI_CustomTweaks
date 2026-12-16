@@ -4,11 +4,11 @@ if not E.private["unitframe"].enable or not E.private["CustomTweaks"] or not E.p
 local CT = E:GetModule("CustomTweaks")
 
 local function ConfigTable()
-	E.Options.args.unitframe.args.party.args.generalGroup.args.positionsGroup.args.verticalSpacing.max = 200
-	E.Options.args.unitframe.args.party.args.generalGroup.args.positionsGroup.args.horizontalSpacing.max = 200
-	E.Options.args.unitframe.args.raid.args.generalGroup.args.positionsGroup.args.verticalSpacing.max = 200
-	E.Options.args.unitframe.args.raid.args.generalGroup.args.positionsGroup.args.horizontalSpacing.max = 200
-	E.Options.args.unitframe.args.raid40.args.generalGroup.args.positionsGroup.args.verticalSpacing.max = 200
-	E.Options.args.unitframe.args.raid40.args.generalGroup.args.positionsGroup.args.horizontalSpacing.max = 200
+ local args=E.Options.args.unitframe.args
+ for _,name in ipairs({'party','raid','raid40'})do
+  local group=args[name];local positions=group and group.args.generalGroup and group.args.generalGroup.args.positionsGroup
+  if positions then for _,key in ipairs({'verticalSpacing','horizontalSpacing'})do if positions.args[key]then positions.args[key].max=200 end end end
+ end
 end
+
 CT.Configs["UnitFrameSpacingLimits"] = ConfigTable

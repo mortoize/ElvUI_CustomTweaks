@@ -36,12 +36,13 @@ if not isEnabled then return; end
 local function UpdateStatusBars(_, frame)
 	local statusBarTexture = LSM:Fetch("statusbar", E.db.CustomTweaks.PowerBarTexture.powerstatusbar)
 	local power = frame.Power
-	UF["statusbars"][power] = nil
+	if not power then return end
+ if UF.statusbars then UF.statusbars[power]=nil end
 	if power and power:GetObjectType() == "StatusBar" and not power.isTransparent then
 		power:SetStatusBarTexture(statusBarTexture)
 		power.texture = statusBarTexture --Update .texture for oUF
 	elseif power and power:GetObjectType() == "Texture" then
-		power:SetStatusBarTexture(statusBarTexture)
+		power:SetTexture(statusBarTexture)
 	end
 end
 hooksecurefunc(UF, "Configure_Power", UpdateStatusBars)

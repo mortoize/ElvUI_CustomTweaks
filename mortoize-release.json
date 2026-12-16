@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "addon": "ElvUI_CustomTweaks",
+  "repository": "mortoize/ElvUI_CustomTweaks",
+  "version": "2026.12.16-Mortoize-RC1",
+  "asset": "ElvUI_CustomTweaks-2026.12.16-Mortoize-RC1.zip",
+  "roots": [
+    "ElvUI_CustomTweaks"
+  ],
+  "native_versions": {
+    "ElvUI_CustomTweaks": "1.30"
+  },
+  "files": {
+    "ElvUI_CustomTweaks/core.lua": "ElvUI_CustomTweaks/core.lua",
+    "ElvUI_CustomTweaks/ElvUI_CustomTweaks.toc": "ElvUI_CustomTweaks/ElvUI_CustomTweaks.toc",
+    "ElvUI_CustomTweaks/LICENSE.txt": "ElvUI_CustomTweaks/LICENSE.txt",
+    "ElvUI_CustomTweaks/locales.lua": "ElvUI_CustomTweaks/locales.lua",
+    "ElvUI_CustomTweaks/Categories/load_categories.xml": "ElvUI_CustomTweaks/Categories/load_categories.xml",
+    "ElvUI_CustomTweaks/Categories/actionbars/ClickThroughActionBars.lua": "ElvUI_CustomTweaks/Categories/actionbars/ClickThroughActionBars.lua",
+    "ElvUI_CustomTweaks/Categories/actionbars/load_tweaks.xml": "ElvUI_CustomTweaks/Categories/actionbars/load_tweaks.xml",
+    "ElvUI_CustomTweaks/Categories/actionbars/PushedColor.lua": "ElvUI_CustomTweaks/Categories/actionbars/PushedColor.lua",
+    "ElvUI_CustomTweaks/Categories/bags/BagButtons.lua": "ElvUI_CustomTweaks/Categories/bags/BagButtons.lua",
+    "ElvUI_CustomTweaks/Categories/bags/load_tweaks.xml": "ElvUI_CustomTweaks/Categories/bags/load_tweaks.xml",
+    "ElvUI_CustomTweaks/Categories/chat/load_tweaks.xml": "ElvUI_CustomTweaks/Categories/chat/load_tweaks.xml",
+    "ElvUI_CustomTweaks/Categories/chat/MaxLines.lua": "ElvUI_CustomTweaks/Categories/chat/MaxLines.lua",
+    "ElvUI_CustomTweaks/Categories/datatexts/BagsTextFormat.lua": "ElvUI_CustomTweaks/Categories/datatexts/BagsTextFormat.lua",
+    "ElvUI_CustomTweaks/Categories/datatexts/load_tweaks.xml": "ElvUI_CustomTweaks/Categories/datatexts/load_tweaks.xml",
+    "ElvUI_CustomTweaks/Categories/minimap/load_tweaks.xml": "ElvUI_CustomTweaks/Categories/minimap/load_tweaks.xml",
+    "ElvUI_CustomTweaks/Categories/minimap/MinimapSizeLimits.lua": "ElvUI_CustomTweaks/Categories/minimap/MinimapSizeLimits.lua",
+    "ElvUI_CustomTweaks/Categories/misc/load_tweaks.xml": "ElvUI_CustomTweaks/Categories/misc/load_tweaks.xml",
+    "ElvUI_CustomTweaks/Categories/misc/NoBorders.lua": "ElvUI_CustomTweaks/Categories/misc/NoBorders.lua",
+    "ElvUI_CustomTweaks/Categories/misc/RaidControl.lua": "ElvUI_CustomTweaks/Categories/misc/RaidControl.lua",
+    "ElvUI_CustomTweaks/Categories/unitframes/AuraIconSpacing.lua": "ElvUI_CustomTweaks/Categories/unitframes/AuraIconSpacing.lua",
+    "ElvUI_CustomTweaks/Categories/unitframes/AuraIconText.lua": "ElvUI_CustomTweaks/Categories/unitframes/AuraIconText.lua",
+    "ElvUI_CustomTweaks/Categories/unitframes/CastbarCustomBackdrop.lua": "ElvUI_CustomTweaks/Categories/unitframes/CastbarCustomBackdrop.lua",
+    "ElvUI_CustomTweaks/Categories/unitframes/CastbarFont.lua": "ElvUI_CustomTweaks/Categories/unitframes/CastbarFont.lua",
+    "ElvUI_CustomTweaks/Categories/unitframes/CastbarText.lua": "ElvUI_CustomTweaks/Categories/unitframes/CastbarText.lua",
+    "ElvUI_CustomTweaks/Categories/unitframes/load_tweaks.xml": "ElvUI_CustomTweaks/Categories/unitframes/load_tweaks.xml",
+    "ElvUI_CustomTweaks/Categories/unitframes/PowerBarTexture.lua": "ElvUI_CustomTweaks/Categories/unitframes/PowerBarTexture.lua",
+    "ElvUI_CustomTweaks/Categories/unitframes/UnitframeSpacingLimits.lua": "ElvUI_CustomTweaks/Categories/unitframes/UnitframeSpacingLimits.lua",
+    "ElvUI_CustomTweaks/COMPATIBILITY.md": "COMPATIBILITY.md"
+  },
+  "expected_tests": 9,
+  "test_directory": "tests",
+  "repository_layout": "addon_roots",
+  "base_branch": "master",
+  "core_peer": {
+    "repository": "mortoize/ElvUI",
+    "directory": "_ElvUI7",
+    "commit": "52afcbcd0429596157ebaeb90d04e7b1916e48c0"
+  }
+}

@@ -24,6 +24,11 @@ local function ConfigTable()
 		set = function(info, value) E.db.CustomTweaks.ChatMaxLines[info[#info]] = value; UpdateMaxLines() end,
 		args = {
 			MaxLines = {
+				get = function()return E.db.chat.maxLines end,
+				set = function(_,value)
+     E.db.CustomTweaks.ChatMaxLines.MaxLines=value
+     E.db.CustomTweaks.ChatMaxLines.native7=true;E.db.chat.maxLines=value;UpdateMaxLines()
+    end,
 				order = 1,
 				type = "range",
 				name = L["Max Lines"],
@@ -38,16 +43,13 @@ CT.Configs["ChatMaxLines"] = ConfigTable
 if not isEnabled then return; end
 
 function UpdateMaxLines()
-	for _, frameName in pairs(CHAT_FRAMES) do
-		local frame = _G[frameName]
-		frame:SetMaxLines(E.db.CustomTweaks.ChatMaxLines.MaxLines)
-	end
-
-	--Re-display chat history since it was all cleared when calling :SetMaxLines
-	if E.db.chat.chatHistory then
-		CH.SoundPlayed = true;
-		CH:DisplayChatHistory()
-		CH.SoundPlayed = nil;
-	end
+ local legacy=E.db.CustomTweaks.ChatMaxLines
+ if not legacy.native7 then E.db.chat.maxLines=legacy.MaxLines;legacy.native7=true end
+ local wanted=E.db.chat.maxLines;local changed=false
+ for _,name in pairs(CHAT_FRAMES)do local frame=_G[name];if frame and frame:GetMaxLines()~=wanted then frame:SetMaxLines(wanted);changed=true end end
+ if changed and E.db.chat.chatHistory then
+  local sound=CH.SoundPlayed;CH.SoundPlayed=true;CH:DisplayChatHistory();CH.SoundPlayed=sound
+ end
 end
-hooksecurefunc(CH, "Initialize", UpdateMaxLines)
+hooksecurefunc(CH,'Initialize',UpdateMaxLines)
+hooksecurefunc(E,'UpdateChat',UpdateMaxLines)

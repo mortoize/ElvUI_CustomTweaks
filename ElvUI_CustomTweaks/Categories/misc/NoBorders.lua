@@ -7,75 +7,24 @@ local unpack, getmetatable = unpack, getmetatable
 local hooksecurefunc = hooksecurefunc
 local RAID_CLASS_COLORS = RAID_CLASS_COLORS
 
---Code taken from ElvUI
-local backdropr, backdropg, backdropb, backdropa, borderr, borderg, borderb = 0, 0, 0, 1, 0, 0, 0
-local function GetTemplate(t)
-	backdropa = 1
-	if t == "ClassColor" then
-		borderr, borderg, borderb = RAID_CLASS_COLORS[E.myclass].r, RAID_CLASS_COLORS[E.myclass].g, RAID_CLASS_COLORS[E.myclass].b
-		if t ~= "Transparent" then
-			backdropr, backdropg, backdropb = unpack(E["media"].backdropcolor)
-		else
-			backdropr, backdropg, backdropb, backdropa = unpack(E["media"].backdropfadecolor)
-		end
-	elseif t == "Transparent" then
-		borderr, borderg, borderb = unpack(E["media"].bordercolor)
-		backdropr, backdropg, backdropb, backdropa = unpack(E["media"].backdropfadecolor)
-	else
-		borderr, borderg, borderb = unpack(E["media"].bordercolor)
-		backdropr, backdropg, backdropb = unpack(E["media"].backdropcolor)
-	end
+
+-- Preserve the native eight-argument template implementation, background,
+-- callbacks and registries; change only its resulting edge policy.
+local function noEdge(frame)
+ if not frame.GetBackdrop then return end
+ local old=frame:GetBackdrop();if not old then return end
+ local backdrop={};for key,value in pairs(old)do backdrop[key]=value end
+ backdrop.edgeFile=nil;backdrop.edgeSize=0;backdrop.insets={left=0,right=0,top=0,bottom=0}
+ local r,g,b,a=frame:GetBackdropColor()
+ frame:SetBackdrop(backdrop);frame:SetBackdropColor(r,g,b,a);frame:SetBackdropBorderColor(0,0,0,0)
+ for _,key in ipairs({'iborder','oborder'})do local edge=frame[key];if edge then edge:Hide()end end
 end
-
---Code taken from ElvUI and modified to remove borders
-local function SetTemplate(f, t, glossTex, ignoreUpdates)
-	GetTemplate(t)
-
-	local bgFile = E.media.blankTex;
-	if(glossTex) then
-		bgFile = E.media.glossTex;
-	end
-
-	f:SetBackdrop({
-	  bgFile = bgFile,
-	  edgeFile = nil,
-	  tile = false, tileSize = 0, edgeSize = 0,
-	  insets = { left = 0, right = 0, top = 0, bottom = 0}
-	})
-
-	if t == 'Transparent' then
-		f:SetBackdropColor(backdropr, backdropg, backdropb, backdropa)
-		if not E.private.general.pixelPerfect then
-			f.iborder:SetBackdropBorderColor(0, 0, 0, 0)
-			f.oborder:SetBackdropBorderColor(0, 0, 0, 0)
-		end
-	end
-
-	f:SetBackdropColor(backdropr, backdropg, backdropb, backdropa)
-	f:SetBackdropBorderColor(0, 0, 0, 0)
+local handled=setmetatable({},{__mode='k'})
+local function add(object)
+ local mt=getmetatable(object);mt=mt and mt.__index
+ if type(mt)=='table'and type(mt.SetTemplate)=='function'and not handled[mt]then
+  handled[mt]=true;hooksecurefunc(mt,'SetTemplate',noEdge)
+ end
 end
-
---Code taken from ElvUI
-local function addapi(object)
-	if not object.isCTHooked then
-		local mt = getmetatable(object).__index
-		hooksecurefunc(mt, "SetTemplate", SetTemplate)
-		object.isCTHooked = true
-	end
-end
-
-local handled = {["Frame"] = true}
-local object = CreateFrame("Frame")
-addapi(object)
-addapi(object:CreateTexture())
-addapi(object:CreateFontString())
-
-object = EnumerateFrames()
-while object do
-	if not handled[object:GetObjectType()] then
-		addapi(object)
-		handled[object:GetObjectType()] = true
-	end
-
-	object = EnumerateFrames(object)
-end
+local frame=CreateFrame('Frame');add(frame);add(frame:CreateTexture());add(frame:CreateFontString())
+local object=EnumerateFrames();while object do add(object);object=EnumerateFrames(object)end

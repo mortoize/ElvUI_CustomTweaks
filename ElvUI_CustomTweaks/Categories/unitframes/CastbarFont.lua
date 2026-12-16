@@ -191,7 +191,7 @@ end
 CT.Configs["CastbarFont"] = ConfigTable
 if not isEnabled then return; end
 
-function UpdateCastbarFont(unit)
+function UpdateCastbarFont(unit,onLoad)
 	local font = E.db.CustomTweaks.CastbarFont[unit].text.font
 	local fontSize = E.db.CustomTweaks.CastbarFont[unit].text.fontSize
 	local fontOutline = E.db.CustomTweaks.CastbarFont[unit].text.fontOutline
@@ -208,11 +208,6 @@ function UpdateCastbarFont(unit)
 			if castbar then
 				castbar.Text:FontTemplate(LSM:Fetch("font", font), fontSize, fontOutline)
 				castbar.Time:FontTemplate(LSM:Fetch("font", font2), fontSize2, fontOutline2)
-
-				if onLoad then
-					UF["fontstrings"][castbar.Time] = nil
-					UF["fontstrings"][castbar.Text] = nil
-				end
 			end
 		end
 	elseif unit == "Boss" then
@@ -223,11 +218,6 @@ function UpdateCastbarFont(unit)
 			if castbar then
 				castbar.Text:FontTemplate(LSM:Fetch("font", font), fontSize, fontOutline)
 				castbar.Time:FontTemplate(LSM:Fetch("font", font2), fontSize2, fontOutline2)
-
-				if onLoad then
-					UF["fontstrings"][castbar.Time] = nil
-					UF["fontstrings"][castbar.Text] = nil
-				end
 			end
 		end
 	else
@@ -237,11 +227,6 @@ function UpdateCastbarFont(unit)
 		if castbar then
 			castbar.Text:FontTemplate(LSM:Fetch("font", font), fontSize, fontOutline)
 			castbar.Time:FontTemplate(LSM:Fetch("font", font2), fontSize2, fontOutline2)
-
-			if onLoad then
-				UF["fontstrings"][castbar.Time] = nil
-				UF["fontstrings"][castbar.Text] = nil
-			end
 		end
 	end
 end
@@ -255,3 +240,10 @@ f:SetScript("OnEvent", function(self)
 		UpdateCastbarFont(unit, true)
 	end
 end)
+local function refreshCastbars()
+ for _,unit in pairs(units)do
+  UpdateCastbarFont(unit)
+ end
+end
+hooksecurefunc(UF,"Configure_Castbar",refreshCastbars)
+hooksecurefunc(E,"UpdateMediaItems",refreshCastbars)

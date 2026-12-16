@@ -44,7 +44,7 @@ local function ConfigTable()
 				get = function(info) return E.db.CustomTweaks.AuraIconSpacing.spacing end,
 				set = function(info, value) E.db.CustomTweaks.AuraIconSpacing.spacing = value; UpdateAuraSettings(); end,
 				disabled = function() return not isEnabled end,
-				min = 0, max = 10, step = 1,
+				min = -1, max = 10, step = 1,
 			},
 			units = {
 				type = "multiselect",
@@ -152,14 +152,17 @@ f:SetScript("OnEvent", function(self)
 	UpdateAuraSettings()
 end)
 
-local function SetAuraWidth(self, frame, auraType)
-	local db = frame.db
 
-	local auras = frame[auraType]
-	auraType = auraType:lower()
-	
-	if db[auraType].sizeOverride and db[auraType].sizeOverride > 0 then
-		auras:SetWidth(db[auraType].perrow * db[auraType].sizeOverride + ((db[auraType].perrow - 1) * auras.spacing))
-	end
+local function SetAuraWidth(_,frame,kind)
+ local auras=frame and frame[kind];local db=frame and frame.db
+ if not(auras and db and db[kind:lower()])then return end
+ local unit=frame.unitframeType or frame.unit or''
+ unit=unit:gsub('%d+','')
+ local cfg=E.db.CustomTweaks.AuraIconSpacing
+ if cfg.units[unit]then auras.spacing=cfg.spacing or 1 end
+ local settings=db[kind:lower()]
+ if settings.sizeOverride and settings.sizeOverride>0 then
+  auras:SetWidth(settings.perrow*settings.sizeOverride+(settings.perrow-1)*auras.spacing)
+ end
 end
-hooksecurefunc(UF, 'Configure_Auras', SetAuraWidth)
+hooksecurefunc(UF,'Configure_Auras',SetAuraWidth)

@@ -4,6 +4,9 @@ if not E.private["general"]["minimap"].enable or not E.private["CustomTweaks"] o
 local CT = E:GetModule("CustomTweaks")
 
 local function ConfigTable()
-	E.Options.args.maps.args.minimap.args.generalGroup.args.size.min = 40
+ local maps=E.Options.args.maps;local mini=maps and maps.args.minimap
+ local size=mini and mini.args.size
+ if size then size.min=math.min(size.min or 40,40)end
 end
+
 CT.Configs["MinimapSizeLimits"] = ConfigTable

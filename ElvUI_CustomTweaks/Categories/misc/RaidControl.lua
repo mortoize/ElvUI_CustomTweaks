@@ -41,12 +41,16 @@ end
 CT.Configs["RaidControl"] = ConfigTable
 if not isEnabled then return; end
 
+local hiddenByUs
 function UpdateRaidControl()
-	if InCombatLockdown() then return; end
+	if InCombatLockdown() then CT.raidControlPending=true;return end
+ if not(RaidUtility_ShowButton and RaidUtility_CloseButton and RaidUtilityPanel)then return end
 
 	if (E.db.CustomTweaks.RaidControl.hide) then
 		RaidUtility_ShowButton:Hide()
-		RaidUtilityPanel:Hide()
+		RaidUtilityPanel:Hide();hiddenByUs=true
+ elseif hiddenByUs then
+  hiddenByUs=nil;RU:ToggleRaidUtil();return
 	end
 	if (E.db.CustomTweaks.RaidControl.transparent) then
 		RaidUtility_ShowButton:SetTemplate("Transparent")
@@ -59,3 +63,5 @@ function UpdateRaidControl()
 	end
 end
 hooksecurefunc(RU, "ToggleRaidUtil", UpdateRaidControl)
+local deferred=CreateFrame('Frame');deferred:RegisterEvent('PLAYER_REGEN_ENABLED')
+deferred:SetScript('OnEvent',function()if CT.raidControlPending then CT.raidControlPending=nil;UpdateRaidControl()end end)
