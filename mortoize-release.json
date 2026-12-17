@@ -2,8 +2,8 @@
   "schema": 1,
   "addon": "ElvUI_CustomTweaks",
   "repository": "mortoize/ElvUI_CustomTweaks",
-  "version": "2026.12.16-Mortoize-RC1",
-  "asset": "ElvUI_CustomTweaks-2026.12.16-Mortoize-RC1.zip",
+  "version": "2026.12.17-Mortoize-RC1",
+  "asset": "ElvUI_CustomTweaks-2026.12.17-Mortoize-RC1.zip",
   "roots": [
     "ElvUI_CustomTweaks"
   ],
